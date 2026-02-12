@@ -1,3 +1,4 @@
+from pydoc import cli
 import sys
 import time
 import pycozmo
@@ -45,13 +46,17 @@ def handle_input(cli):
     # WASD Controls
     # TODO: Edit l_wheel and r_wheel speed based on pressed keys!
     if keys[pygame.K_w]: # Forward
-        pass
+        l_wheel = 50.0
+        r_wheel = 50.0
     elif keys[pygame.K_s]: # Backward
-        pass
+        l_wheel = -50.0
+        r_wheel = -50.0
     if keys[pygame.K_a]: # Turn Left
-        pass
+        l_wheel = 50.0
+        r_wheel = -50.0
     elif keys[pygame.K_d]: # Turn Right
-        pass
+        l_wheel = -50.0
+        r_wheel = 50.0
 
     # Send drive command
     cli.drive_wheels(lwheel_speed=l_wheel, rwheel_speed=r_wheel, duration=0.2)
@@ -61,6 +66,9 @@ def main():
     screen = pygame.display.set_mode((640, 480))
     pygame.display.set_caption("Cozmo Teleop - WASD to Drive")
     with pycozmo.connect() as cli:
+        
+        cli.connect()
+        cli.wait_for_robot()
         # Enable camera
         cli.enable_camera(enable=True, color=True)
         
