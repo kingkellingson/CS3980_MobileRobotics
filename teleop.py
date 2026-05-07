@@ -46,20 +46,28 @@ def handle_input(cli):
     # WASD Controls
     # TODO: Edit l_wheel and r_wheel speed based on pressed keys!
     if keys[pygame.K_w]: # Forward
-        l_wheel = 50.0
-        r_wheel = 50.0
+        cli.play_audio("hello.wav")
+        cli.wait_for(pycozmo.event.EvtAudioCompleted)
+        # l_wheel = 50.0
+        # r_wheel = 50.0
     elif keys[pygame.K_s]: # Backward
-        l_wheel = -50.0
-        r_wheel = -50.0
+        cli.play_audio("hello.wav")
+        cli.wait_for(pycozmo.event.EvtAudioCompleted)
+        # l_wheel = -50.0
+        # r_wheel = -50.0
     if keys[pygame.K_a]: # Turn Left
-        l_wheel = 50.0
-        r_wheel = -50.0
+        cli.play_audio("hello.wav")
+        cli.wait_for(pycozmo.event.EvtAudioCompleted)
+        # l_wheel = 50.0
+        # r_wheel = -50.0
     elif keys[pygame.K_d]: # Turn Right
-        l_wheel = -50.0
-        r_wheel = 50.0
+        cli.play_audio("hello.wav")
+        cli.wait_for(pycozmo.event.EvtAudioCompleted)
+        # l_wheel = -50.0
+        # r_wheel = 50.0
 
     # Send drive command
-    cli.drive_wheels(lwheel_speed=l_wheel, rwheel_speed=r_wheel, duration=0.2)
+    cli.drive_wheels(lwheel_speed=l_wheel, rwheel_speed=r_wheel, duration=0.1)
 
 def main():
     pygame.init()
@@ -69,12 +77,22 @@ def main():
         
         cli.connect()
         cli.wait_for_robot()
+        print("done waiting")
+        
+        #raise head
+        # angle = pycozmo.robot.MAX_HEAD_ANGLE.radians #(pycozmo.robot.MAX_HEAD_ANGLE.radians - pycozmo.robot.MIN_HEAD_ANGLE.radians) / 2.0
+        # cli.set_head_angle(angle)
         # Enable camera
-        cli.enable_camera(enable=True, color=True)
+        # cli.enable_camera(enable=True, color=True)
+        # print("camera enabled")
         
         # Register the camera callback
         # PyCozmo's client handles the decoding and fires this event
         cli.add_handler(pycozmo.event.EvtNewRawCameraImage, on_camera_image)
+
+        cli.set_volume(50000)
+        cli.play_audio("hello.wav")
+        cli.wait_for(pycozmo.event.EvtAudioCompleted)
 
         running = True
         clock = pygame.time.Clock()
@@ -84,7 +102,8 @@ def main():
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
-
+                print(f"event: {event}")
+                
             # Drive logic
             handle_input(cli)
 
